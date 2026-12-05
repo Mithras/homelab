@@ -47,8 +47,9 @@ memory:
   user_char_limit: 2500
 context:
   engine: lcm
-session_reset:
-  mode: none
+sessions:
+  auto_prune: true
+  retention_days: 30
 platform_toolsets:
   cli:
     - browser
@@ -131,8 +132,10 @@ compression:
   context_total_ceiling_seconds: 1800
 
 model:
-  default: primary
-  provider: litellm
+  # default: primary
+  # provider: litellm
+  default: default
+  provider: moa
 providers:
   litellm:
     api: http://litellm:4000
@@ -140,11 +143,11 @@ providers:
     api_key: ${LITELLM_API_KEY}
     models:
       primary:
-        context_length: 262144
+        context_length: 524288
         supports_vision: true
       secondary:
-        context_length: 262144
-        supports_vision: true
+        context_length: 524288
+        supports_vision: false
     default_model: primary
 auxiliary:
   vision:
@@ -181,20 +184,20 @@ stt:
     model: parakeet-cpp-tdt-0.6b-v3
     base_url: http://192.168.1.2:8080/v1
     api_key: none
-# moa:
-#   default_preset: default
-#   presets:
-#     default:
-#       enabled: true
-#       aggregator:
-#         provider: litellm
-#         model: primary
-#       reference_models:
-#         - provider: litellm
-#           model: secondary
-#       fanout: user_turn  # per_iteration | every_n:XXX | user_turn
-#       # reference_max_tokens: XXX
-#   save_traces: true
+moa:
+  default_preset: default
+  presets:
+    default:
+      enabled: true
+      aggregator:
+        provider: litellm
+        model: primary
+      reference_models:
+        - provider: litellm
+          model: secondary
+      fanout: user_turn  # per_iteration | every_n:XXX | user_turn
+      reference_timeout: 45
+  # save_traces: true
 telemetry:
   shared_metrics:
     enabled: false
