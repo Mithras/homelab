@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8000
+  },
+  "models": [
+    {
+      "model": "/download/jesdga/Qwen4-35B-A3B-Basalt/Qwen4-35B-A3B-NVFP4.basalt",
+      "alias": "qwen4-35b-a3b",
+      "gpu": "0",
+      "kv": "int8",
+      "max-context": 524288,
+      "max-running": 4
+    }
+  ]
+}

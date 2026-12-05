@@ -1,0 +1,31 @@
+[Unit]
+Description=Basalt - Qwen4-35B-A3B NVFP4 (RTX 5090)
+PartOf=pc.target
+
+[Service]
+Restart=always
+TimeoutStartSec=600
+
+[Install]
+WantedBy=pc.target
+
+[Container]
+ContainerName=basalt-5090-qwen4-35b-a3b
+Image=localhost/basalt
+# <none>
+User=10000
+UserNS=keep-id:uid=10000,gid=10000
+AddDevice=nvidia.com/gpu=0
+# ShmSize=32g
+NoNewPrivileges=true
+PidsLimit=512
+
+Volume=/home/mithras/Documents/src/homelab/basalt/data:/data
+Volume=/home/mithras/Documents/src/homelab/download/download:/download:ro
+
+PublishPort=8000:8000
+
+HealthCmd=curl -fsS http://127.0.0.1:8080/health
+HealthInterval=30s
+HealthRetries=3
+HealthStartPeriod=600s

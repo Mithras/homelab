@@ -14,5 +14,6 @@ podman run -it --rm \
     --runs 2 \
     "$@"
 
-# ./run.sh --base-url 'http://mithras-pc:8000/v1' --model 'qwen3.6-35b-a3b'
 # ./run.sh --base-url 'http://localhost:8000/v1' --model 'deepseek-v41-flash-1017'
+# ./run.sh --base-url 'http://localhost:8000/v1' --model 'deepseek-v4-flash-0731'
+# ./run.sh --base-url 'http://192.168.1.2:8000/v1' --model 'qwen4-35b-a3b'

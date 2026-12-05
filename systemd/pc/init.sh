@@ -7,6 +7,9 @@ APP_DIR="$BASE/systemd/$APP"
 
 source "$BASE/systemd/lib/quadlet.sh"
 
+mkdir -p /home/mithras/Documents/src/homelab/localai/{models,backends,data}
+mkdir -p /home/mithras/Documents/src/homelab/basalt/data
+
 # Systemd
 qd_init "$APP"
 qd_link_dir "$APP_DIR"

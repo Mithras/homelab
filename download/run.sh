@@ -6,6 +6,17 @@ podman run -it --rm --env-file .env -v ./download:/download hf-cli /bin/bash
 
 # hf download 'nvidia/Qwen3.6-35B-A3B-NVFP4' --local-dir ./download/nvidia/Qwen3.6-35B-A3B-NVFP4
 
+# hf download 'z-lab/Qwen3.6-35B-A3B-DFlash' --local-dir ./download/z-lab/Qwen3.6-35B-A3B-DFlash
+
+# hf download 'unsloth/Qwen3.8-27B-NVFP4' --local-dir ./download/unsloth/Qwen3.8-27B-NVFP4
+
+# hf download 'audio-cpp/audio.cpp-gguf' `Higgs-Audio-v3-TTS-4B-GGUF/higgs-audio-v3-tts-4b-q8_0.gguf` --local-dir /download/audio-cpp/audio.cpp-gguf
+
+# hf download unsloth/Qwen4-35B-A3B-GGUF "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf" "engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file" --local-dir /download/unsloth/Qwen4-35B-A3B-GGUF
+
+# hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir /download/jesdga/Qwen4-35B-A3B-Basalt
+
+
 # ---
 
 # curl -sL -o download/glm_chat_template.jinja https://raw.githubusercontent.com/MiaAI-Lab/GLM-5.3-Flash-EXL3-2x-DGX-Sparks/refs/heads/main/files/chat_template.jinja

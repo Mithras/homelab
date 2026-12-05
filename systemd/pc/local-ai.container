@@ -1,0 +1,48 @@
+[Unit]
+Description=LocalAI TTS/STT (RTX 3090)
+PartOf=pc.target
+
+[Service]
+Restart=always
+TimeoutStartSec=600
+
+[Install]
+WantedBy=pc.target
+
+[Container]
+ContainerName=localai-pc
+Image=docker.io/localai/localai:v5.0.1-gpu-nvidia-cuda-13
+AutoUpdate=registry
+# <none>
+User=10000
+UserNS=keep-id:uid=10000,gid=10000
+AddDevice=nvidia.com/gpu=1
+NoNewPrivileges=true
+PidsLimit=512
+
+Environment=HOME=/data
+Environment=LOCALAI_DISABLE_MCP=true
+Environment=LOCALAI_LOAD_TO_MEMORY=parakeet-cpp-tdt-0.6b-v3,supertonic-3,kokoro,kokoros
+
+Volume=/home/mithras/Documents/src/homelab/localai/models:/models
+Volume=/home/mithras/Documents/src/homelab/localai/backends:/backends
+Volume=/home/mithras/Documents/src/homelab/localai/data:/data
+
+PublishPort=8080:8080
+
+HealthCmd=curl -fsS -m 2 http://localhost:8080/readyz
+HealthInterval=30s
+HealthTimeout=5s
+HealthRetries=3
+HealthStartPeriod=120s
+
+
+# https://localai.io/docs/models/tts/
+# https://localai.io/docs/models/transcriptions/
+# http://localhost:8080/ (webui)
+# curl http://localhost:8080/v1/models
+# podman exec localai-pc local-ai models install qwen3-tts-cpp-1.7b-customvoice
+# podman exec localai-pc local-ai models install kokoro
+# podman exec localai-pc local-ai models install parakeet-cpp-tdt-0.6b-v3
+# podman exec localai-pc local-ai models install qwen3-asr-0.6b
+# faster-qwen3-tts: no gallery model yet -> needs a custom YAML with backend: faster-qwen3-tts
