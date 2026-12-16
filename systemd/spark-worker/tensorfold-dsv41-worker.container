@@ -13,7 +13,7 @@ TimeoutStartSec=600
 
 [Container]
 ContainerName=tensorfold-dsv41-worker
-Image=localhost/tensorfold-dsv41:exl3-tp2-03d5b88f05ef
+Image=localhost/tensorfold-dsv41:exl3-tp2-8a98ae503d85
 Exec=/download/Mia-AiLab/DeepSeek-V4.1-Flash-1017-EXL3-EAQ-v1-2.9-bpw \
     /cache/45ee5d0f/rank-cache 1 2 \
     192.168.100.1 29620 \
