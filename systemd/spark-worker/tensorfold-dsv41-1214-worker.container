@@ -26,7 +26,6 @@ Ulimit=stack=67108864
 PodmanArgs=--entrypoint /opt/tensorfold/bin/tf-dsv41 --memory=118g
 NoNewPrivileges=true
 PidsLimit=512
-# TODO: Ipc=host
 
 EnvironmentFile=/home/mithras/homelab/systemd/lib/tensorfold-dsv41-1214.env
 Environment=TF_TP_RANK=1
@@ -34,7 +33,7 @@ Environment=TF_TP_ROCE_HCA=rocep1s0f0,roceP2p1s0f0
 
 Volume=/home/mithras/homelab/download/download:/download:ro
 Volume=/home/mithras/homelab/tensorfold/cache/1214/engram-r1:/engram:ro
-Volume=/home/mithras/homelab/tensorfold/cache/1214/assets-ctx1048576:/assets:ro
+Volume=/home/mithras/homelab/tensorfold/cache/1214/assets-ctx524288:/assets:ro
 Volume=/home/mithras/homelab/tensorfold/cache/1214/prepared:/prepared
 Volume=/home/mithras/homelab/tensorfold/cache/1214/sessions:/sessions
 Volume=/home/mithras/homelab/tensorfold/cache/1214/calib:/cache
