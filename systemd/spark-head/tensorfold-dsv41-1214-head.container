@@ -1,0 +1,52 @@
+[Unit]
+Description=TensorFold DSV4.1 Flash 1214 (head)
+After=network-online.target # TODO: tensorfold-dsv41-1214-vision.service
+Wants=network-online.target # TODO: tensorfold-dsv41-1214-vision.service
+PartOf=spark-head.target
+
+[Install]
+WantedBy=spark-head.target
+
+[Service]
+Restart=always
+TimeoutStartSec=600
+
+[Container]
+ContainerName=tensorfold-dsv41-1214-head
+Image=localhost/tensorfold-dsv41:dsv41-mul1-tp2-9138fe74f19f-vision
+Exec=serve /download/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw \
+    --host 0.0.0.0 \
+    --port 8000 \
+    --name deepseek-v41-flash-1214 \
+    --context 1048576 \
+    --parallel 4 \
+    --max-tokens 16384 \
+    --reasoning-effort high
+# TODO: isn't `--reasoning-effort high` default?
+# <none>
+User=10000
+UserNS=keep-id:uid=10000,gid=10000
+AddDevice=nvidia.com/gpu=all
+AddDevice=/dev/infiniband
+ShmSize=32g
+Ulimit=memlock=-1
+Ulimit=stack=67108864
+PodmanArgs=--entrypoint /opt/tensorfold/bin/tensorfold-dsv41 --memory=118g
+NoNewPrivileges=true
+PidsLimit=512
+# TODO: Ipc=host
+# TODO: PodmanArgs=--init
+
+EnvironmentFile=/home/mithras/homelab/systemd/lib/tensorfold-dsv41-1214.env
+Environment=TF_TP_RANK=0
+Environment=TF_TP_ROCE_HCA=rocep1s0f0,roceP2p1s0f0
+
+Volume=/home/mithras/homelab/download/download:/download:ro
+Volume=/home/mithras/homelab/tensorfold/cache/1214/engram-r0:/engram:ro
+Volume=/home/mithras/homelab/tensorfold/cache/1214/assets-ctx1048576:/assets:ro
+Volume=/home/mithras/homelab/tensorfold/cache/1214/prepared:/prepared
+Volume=/home/mithras/homelab/tensorfold/cache/1214/sessions:/sessions
+Volume=/home/mithras/homelab/tensorfold/cache/1214/calib:/cache
+Volume=/home/mithras/homelab/tensorfold/secrets/rank-secret:/run/secrets/rank-secret:ro
+
+Network=host

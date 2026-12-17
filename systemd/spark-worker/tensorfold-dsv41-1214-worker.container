@@ -1,0 +1,43 @@
+[Unit]
+Description=TensorFold DSV4.1 Flash 1214 (worker)
+After=network-online.target
+Wants=network-online.target
+PartOf=spark-worker.target
+
+[Install]
+WantedBy=spark-worker.target
+
+[Service]
+Restart=always
+TimeoutStartSec=600
+
+[Container]
+ContainerName=tensorfold-dsv41-1214-worker
+Image=localhost/tensorfold-dsv41:dsv41-mul1-tp2-9138fe74f19f-vision
+Exec=follow /download/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw /assets
+# <none>
+User=10000
+UserNS=keep-id:uid=10000,gid=10000
+AddDevice=nvidia.com/gpu=all
+AddDevice=/dev/infiniband
+ShmSize=32g
+Ulimit=memlock=-1
+Ulimit=stack=67108864
+PodmanArgs=--entrypoint /opt/tensorfold/bin/tf-dsv41 --memory=118g
+NoNewPrivileges=true
+PidsLimit=512
+# TODO: Ipc=host
+
+EnvironmentFile=/home/mithras/homelab/systemd/lib/tensorfold-dsv41-1214.env
+Environment=TF_TP_RANK=1
+Environment=TF_TP_ROCE_HCA=rocep1s0f0,roceP2p1s0f0
+
+Volume=/home/mithras/homelab/download/download:/download:ro
+Volume=/home/mithras/homelab/tensorfold/cache/1214/engram-r1:/engram:ro
+Volume=/home/mithras/homelab/tensorfold/cache/1214/assets-ctx1048576:/assets:ro
+Volume=/home/mithras/homelab/tensorfold/cache/1214/prepared:/prepared
+Volume=/home/mithras/homelab/tensorfold/cache/1214/sessions:/sessions
+Volume=/home/mithras/homelab/tensorfold/cache/1214/calib:/cache
+Volume=/home/mithras/homelab/tensorfold/secrets/rank-secret:/run/secrets/rank-secret:ro
+
+Network=host

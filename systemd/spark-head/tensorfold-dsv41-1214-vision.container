@@ -1,0 +1,34 @@
+[Unit]
+Description=TensorFold DSV4.1 Flash 1214 vision sidecar
+After=network-online.target
+Wants=network-online.target
+PartOf=spark-head.target
+
+[Install]
+WantedBy=spark-head.target
+
+[Service]
+Restart=always
+TimeoutStartSec=600
+
+[Container]
+ContainerName=tensorfold-dsv41-1214-vision
+Image=localhost/tensorfold-dsv41:dsv41-mul1-tp2-9138fe74f19f-vision
+Exec=python3 /opt/tensorfold/vision/vision_encoder.py \
+    --model /download/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw \
+    --host 127.0.0.1 \
+    --port 18950 \
+    --max-images 50 \
+    --max-rows 40000
+Environment=VISION_PRELOAD=1
+# <none>
+User=10000
+UserNS=keep-id:uid=10000,gid=10000
+AddDevice=nvidia.com/gpu=all
+PodmanArgs=--memory=6g
+NoNewPrivileges=true
+PidsLimit=512
+
+Volume=/home/mithras/homelab/download/download:/download:ro
+
+Network=host

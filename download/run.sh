@@ -26,3 +26,13 @@ podman run -it --rm --env-file .env -v ./download:/download hf-cli /bin/bash
 # podman run -it --rm -v ./download/download:/download --entrypoint /bin/bash ghcr.io/ggml-org/llama.cpp:full
 #   ./llama-gguf-split --merge /download/gpt-oss-120b/Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf /download/gpt-oss-120b-Q4_K_M.gguf
 #   ./llama-gguf-split --merge /download/minimax-m2.5/UD-Q4_K_XL/MiniMax-M2.5-UD-Q4_K_XL-00001-of-00004.gguf /download/UD-Q4_K_XL/MiniMax-M2.5-UD-Q4_K_XL.gguf
+
+
+# ---
+
+
+# rsync -a --delete --info=progress2 \
+#     /home/mithras/homelab/download/download/Mia-AiLab/DeepSeek-V4.1-Flash-1017-EXL3-EAQ-v1-2.9-bpw \
+#     /home/mithras/homelab/tensorfold/cache/kit-abe07c7d \
+#     /home/mithras/homelab/tensorfold/cache/45ee5d0f/rank-cache \
+#     /mnt/sda1/
