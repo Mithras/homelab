@@ -1,7 +1,7 @@
-FROM localhost/tensorfold-dsv41:dsv41-mul1-tp2-61b951c4bf15
+FROM localhost/tensorfold-dsv41:dsv41-mul1-tp2-b8fada8cbca9
 
 ARG RECIPE_REPO=https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks.git
-ARG RECIPE_REF=e3eaf5b8cb457a5b75f7026ab5e35ddb33951dc6
+ARG RECIPE_REF=e3571c7a4017cc47455e8a69ea9649f9c5df6448
 ARG REF_TF_REPO=https://github.com/ashhart/TensorFold.git
 ARG REF_TF_REF=c4646171139ee8a3c38103eaa1699dad226ec12b
 ARG REF_TOOLS_REPO=https://github.com/jayleaton/deepseek-v41-tensorfold-spark.git

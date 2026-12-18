@@ -26,7 +26,7 @@ podman run -it --rm --device nvidia.com/gpu=all \
   --env-file /home/mithras/homelab/systemd/lib/tensorfold-dsv41-1214.env \
   -e HF_HUB_OFFLINE=0 \
   --entrypoint /bin/bash \
-  tensorfold-dsv41:dsv41-mul1-tp2-9138fe74f19f-vision
+  tensorfold-dsv41:dsv41-mul1-tp2-61b951c4bf15-vision
 
 tf-dsv41-token-map \
   --tokenizer /download/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw/tokenizer.json \
