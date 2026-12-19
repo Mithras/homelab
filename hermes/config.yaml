@@ -4,13 +4,13 @@
 #   - mcp: linkedin
 #   - pdf
 
-_config_version: 54
+_config_version: 59
 
 terminal:
   # ssh -p 2222 -i /opt/data/.ssh/id_rsa -o UserKnownHostsFile=/opt/data/.ssh/known_hosts hermes@sandbox-mithras
   # ssh -p 2222 -i /opt/data/.ssh/id_rsa -o UserKnownHostsFile=/opt/data/.ssh/known_hosts hermes@sandbox-dina
   backend: ssh
-  file_sync_enabled: false
+  ssh_sync_files: false
 platforms:
   telegram:
     extra:
@@ -132,10 +132,8 @@ compression:
   context_total_ceiling_seconds: 1800
 
 model:
-  # default: primary
-  # provider: litellm
-  default: default
-  provider: moa
+  provider: "${env:MODEL_PROVIDER}"
+  default: "${env:MODEL_DEFAULT}"
 providers:
   litellm:
     api: http://litellm:4000
@@ -144,15 +142,15 @@ providers:
     models:
       primary:
         context_length: 524288
-        supports_vision: true
+        supports_vision: false
       secondary:
         context_length: 524288
-        supports_vision: false
+        supports_vision: true
     default_model: primary
 auxiliary:
   vision:
     provider: litellm
-    model: primary
+    model: secondary
     extra_body:
       reasoning_effort: none
   compression:
@@ -169,12 +167,11 @@ web:
 tts:
   provider: openai
   openai:
-    model: supertonic-3
     base_url: http://192.168.1.2:8080/v1
     api_key: none
-    voice: F1
-    speed: 1.25
-    pcm_sample_rate: 44100
+    model: "${env:TTS_MODEL}"
+    voice: "${env:TTS_VOICE}"
+    pcm_sample_rate: "${env:TTS_PCM_RATE}"
   # streaming:
   #   provider: none  # BUG: streaming doesn't pass `speed` arg
 stt:
@@ -184,6 +181,8 @@ stt:
     model: parakeet-cpp-tdt-0.6b-v3
     base_url: http://192.168.1.2:8080/v1
     api_key: none
+voice:
+  voice_chat_mode: chained
 moa:
   default_preset: default
   presets:

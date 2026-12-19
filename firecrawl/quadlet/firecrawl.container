@@ -12,8 +12,10 @@ WantedBy=firecrawl.target
 
 [Container]
 ContainerName=firecrawl
-Image=ghcr.io/firecrawl/firecrawl
-AutoUpdate=registry
+# https://github.com/firecrawl/firecrawl/issues/6115
+Image=ghcr.io/firecrawl/firecrawl:2.11.858
+#Image=ghcr.io/firecrawl/firecrawl
+#AutoUpdate=registry
 Exec=node dist/src/harness.js --start-docker
 # node
 User=1000

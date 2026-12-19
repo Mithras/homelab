@@ -4,6 +4,7 @@ PartOf=homelab.target
 
 [Service]
 Restart=always
+RuntimeMaxSec=24h
 
 [Install]
 WantedBy=homelab.target

@@ -17,11 +17,11 @@ model_list:
   #     allowed_openai_params: ["reasoning_effort"]
   #   model_info:
   #     mode: chat
-  - model_name: deepseek-v41-flash-1017
+  - model_name: deepseek-v41-flash-1214
     litellm_params:
       litellm_credential_name: gx10
       custom_llm_provider: custom_openai
-      model: deepseek-v41-flash-1017
+      model: deepseek-v41-flash-1214
       tags: ["gx10"]
       allowed_openai_params: ["reasoning_effort"]
     model_info:
@@ -61,5 +61,5 @@ general_settings:
 router_settings:
   routing_strategy: simple-shuffle  # `least-busy` doesn't work
   model_group_alias:
-    primary: deepseek-v41-flash-1017
+    primary: deepseek-v41-flash-1214
     secondary: qwen4-35b-a3b

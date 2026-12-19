@@ -4,6 +4,7 @@ PartOf=homelab.target
 
 [Service]
 Restart=always
+RuntimeMaxSec=24h
 ExecStartPre=/usr/bin/rm -rf /home/mithras/homelab/excalidraw/data/%i/canvas-state.lock
 
 [Install]
