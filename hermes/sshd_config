@@ -1,0 +1,9 @@
+PubkeyAuthentication yes
+PasswordAuthentication no
+PermitRootLogin no
+Port 2222
+HostKey /etc/ssh/host_keys/ssh_host_ed25519_key
+HostKey /etc/ssh/host_keys/ssh_host_ecdsa_key
+HostKey /etc/ssh/host_keys/ssh_host_rsa_key
+AuthorizedKeysFile /etc/ssh/authorized_keys
+AllowUsers hermes

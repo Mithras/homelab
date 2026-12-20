@@ -32,16 +32,7 @@ RUN chmod -R u+w /opt/hermes \
     && chmod -R a-w /opt/hermes
 
 # Override sshd config
-RUN { echo 'PubkeyAuthentication yes'; \
-      echo 'PasswordAuthentication no'; \
-      echo 'PermitRootLogin no'; \
-      echo 'HostKey /etc/ssh/host_keys/ssh_host_ed25519_key'; \
-      echo 'HostKey /etc/ssh/host_keys/ssh_host_ecdsa_key'; \
-      echo 'HostKey /etc/ssh/host_keys/ssh_host_rsa_key'; \
-      echo 'AuthorizedKeysFile /etc/ssh/authorized_keys'; \
-      echo 'AllowUsers hermes'; \
-    } > /etc/ssh/sshd_config \
-    && mkdir -p /run/sshd
+COPY sshd_config /etc/ssh/sshd_config
 
 # Register s6-overlay services
 COPY s6/sshd /etc/s6-overlay/s6-rc.d/sshd
@@ -53,3 +44,7 @@ RUN touch /etc/s6-overlay/s6-rc.d/user/contents.d/sshd \
 
 # Allow hermes pubkey authentication
 RUN usermod -p '*' hermes
+
+# Custom scripts
+COPY hermes-ssh.sh /usr/local/bin/hermes-ssh
+COPY hermes-machine.sh /usr/local/bin/hermes-machine

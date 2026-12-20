@@ -1,3 +1,3 @@
 #!/command/with-contenv sh
 
-exec /usr/sbin/sshd -De
+exec s6-setuidgid hermes /usr/sbin/sshd -De

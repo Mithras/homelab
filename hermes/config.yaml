@@ -4,7 +4,7 @@
 #   - mcp: linkedin
 #   - pdf
 
-_config_version: 59
+_config_version: 60
 
 terminal:
   # ssh -p 2222 -i /opt/data/.ssh/id_rsa -o UserKnownHostsFile=/opt/data/.ssh/known_hosts hermes@sandbox-mithras

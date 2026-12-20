@@ -29,6 +29,7 @@ for profile_dir in "${PROFILE_DIRS[@]}"; do
 
     # Gateway SSH
     ensure_host_keys "$HERMES/.ssh/$profile/host_keys"
+    ensure_known_hosts "$HERMES/.ssh/$profile/known_hosts" 'mithras.app' "$HERMES/.ssh/$profile/host_keys" 2222
     ensure_key "$HERMES/.ssh/$profile/id_rsa" rsa 4096
 
     # Sandbox
