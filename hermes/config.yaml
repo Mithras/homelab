@@ -68,7 +68,7 @@ platform_toolsets:
     - vision
     - web
     - homeassistant
-    # - image_gen
+    - image_gen
     # - kanban
   telegram:
     - browser
@@ -87,7 +87,7 @@ platform_toolsets:
     - vision
     - web
     - homeassistant
-    # - image_gen
+    - image_gen
     # - kanban
   cron:
     - browser
@@ -119,6 +119,7 @@ known_plugin_toolsets:
     - homeassistant
 security:
   allow_lazy_installs: false
+  allow_private_urls: true
 approvals:
   mode: smart # manual | smart
   destructive_slash_confirm: false
@@ -147,6 +148,9 @@ providers:
         context_length: 524288
         supports_vision: true
     default_model: primary
+  localai:
+    api: http://192.168.1.2:8080/v1
+    api_key: local
 auxiliary:
   vision:
     provider: litellm
@@ -183,6 +187,11 @@ stt:
     api_key: none
 voice:
   voice_chat_mode: chained
+image_gen:
+  provider: openai
+  openai:
+    provider: localai
+    model: qwen-image-2.1-turbo
 moa:
   default_preset: default
   presets:
