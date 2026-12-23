@@ -1,0 +1,11 @@
+backend: kokoros
+description: Kokoros Rust TTS - American English
+known_usecases:
+    - tts
+name: kokoros
+options:
+    - lang_code:en-us
+    - speed:1.25
+parameters:
+    model: kokoro-v1.0.onnx
+    voice: af_heart

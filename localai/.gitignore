@@ -1,3 +1,7 @@
 backends
 data
-models
+models/*
+!models/qwen-image-2.1-turbo.yaml
+!models/kokoros.yaml
+!models/parakeet-cpp-tdt-0.6b-v3.yaml
+!models/supertonic-3.yaml

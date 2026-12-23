@@ -1,0 +1,22 @@
+backend: supertonic
+known_usecases:
+    - tts
+name: supertonic-3
+options:
+    - backend:supertonic
+    - supertonic.steps=12
+    - supertonic.speed=1.25
+    - supertonic.silence=0.15
+    - supertonic.default_voice=F1
+    - supertonic.default_lang=na
+parameters:
+    logprobs: false
+    max_tokens: 0
+    min_p: 0
+    model: supertonic-3/onnx/tts.json
+    seed: -1
+    temperature: 0.9
+    tfz: 1
+    top_k: 40
+    top_p: 0.95
+    typical_p: 1
