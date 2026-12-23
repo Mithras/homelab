@@ -11,7 +11,8 @@
       "gpu": "0",
       "kv": "int8",
       "max-context": 524288,
-      "max-running": 4
+      "max-running": 4,
+      "vision": "dynamic"
     }
   ]
 }

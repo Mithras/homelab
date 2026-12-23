@@ -1,3 +1,5 @@
 #!/bin/bash
 
-podman build . --tag basalt
+podman build https://github.com/jesdga95/basalt.git \
+    --build-arg BASALT_MODELS=qwen4exp \
+    --tag basalt

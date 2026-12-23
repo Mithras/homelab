@@ -22,7 +22,7 @@ PidsLimit=512
 
 Environment=HOME=/data
 Environment=LOCALAI_DISABLE_MCP=true
-Environment=LOCALAI_LOAD_TO_MEMORY=parakeet-cpp-tdt-0.6b-v3,supertonic-3,kokoro,kokoros
+Environment=LOCALAI_LOAD_TO_MEMORY=parakeet-cpp-tdt-0.6b-v3,supertonic-3,kokoros
 
 Volume=/home/mithras/Documents/src/homelab/localai/models:/models
 Volume=/home/mithras/Documents/src/homelab/localai/backends:/backends
