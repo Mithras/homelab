@@ -1,0 +1,14 @@
+resource: http://192.168.1.8:8000/health
+scan_interval: 5
+timeout: 5
+sensor:
+  - name: TensorFold Live PP
+    unique_id: tensorfold_live_pp
+    value_template: "{{ value_json.live.prefill_tokens_per_second | float(0) }}"
+    state_class: measurement
+    unit_of_measurement: "tok/s"
+  - name: TensorFold Live TG
+    unique_id: tensorfold_live_tg
+    value_template: "{{ value_json.live.decode_tokens_per_second | float(0) }}"
+    state_class: measurement
+    unit_of_measurement: "tok/s"

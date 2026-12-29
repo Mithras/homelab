@@ -1,5 +1,5 @@
 resource: http://192.168.1.8:8000/metrics
-scan_interval: 10
+scan_interval: 5
 timeout: 5
 sensor:
   - name: TensorFold Running Requests
@@ -25,12 +25,14 @@ sensor:
       {{ value | regex_findall_index('(?m)^tensorfold:prompt_tokens_total\s+([0-9.eE+-]+)$') | float(0) }}
     state_class: total_increasing
     unit_of_measurement: tokens
-  # - name: TensorFold Uncached Prompt Tokens Total
-  #   unique_id: tensorfold_uncached_prompt
-  #   value_template: >-
-  #     {{ value | regex_findall_index('(?m)^tensorfold:prompt_tokens_total\s+([0-9.eE+-]+)$') | float(0) }}
-  #   state_class: total_increasing
-  #   unit_of_measurement: tokens
+  - name: TensorFold Uncached Prompt Tokens Total
+    unique_id: tensorfold_uncached_prompt
+    value_template: >-
+      {% set p = value | regex_findall_index('(?m)^tensorfold:prompt_tokens_total\s+([0-9.eE+-]+)$') | float(0) %}
+      {% set c = value | regex_findall_index('(?m)^tensorfold:prompt_tokens_cached_total\s+([0-9.eE+-]+)$') | float(0) %}
+      {{ p - c }}
+    state_class: total_increasing
+    unit_of_measurement: tokens
   - name: TensorFold Generation Tokens Total
     unique_id: tensorfold_gen_tokens
     value_template: >-
@@ -87,7 +89,8 @@ sensor:
     value_template: >-
       {% set p = value | regex_findall_index('(?m)^tensorfold:prompt_tokens_total\s+([0-9.eE+-]+)$') | float(0) %}
       {% set t = value | regex_findall_index('(?m)^tensorfold:request_prefill_seconds_sum\s+([0-9.eE+-]+)$') | float(0) %}
-      {{ (p / t) | round(0) if t > 0 else 0 }}
+      {% set c = value | regex_findall_index('(?m)^tensorfold:prompt_tokens_cached_total\s+([0-9.eE+-]+)$') | float(0) %}
+      {{ ((p - c) / t) | round(0) if t > 0 else 0 }}
     state_class: measurement
     unit_of_measurement: "tok/s"
   - name: TensorFold TPOT Average

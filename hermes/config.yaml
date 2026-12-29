@@ -6,6 +6,11 @@
 
 _config_version: 60
 
+webapp:
+  enabled: true
+  host: 0.0.0.0
+  port: 9119
+  public_url: "${env:WEBAPP_PUBLIC_URL}"
 terminal:
   # ssh -p 2222 -i /opt/data/.ssh/id_rsa -o UserKnownHostsFile=/opt/data/.ssh/known_hosts hermes@sandbox-mithras
   # ssh -p 2222 -i /opt/data/.ssh/id_rsa -o UserKnownHostsFile=/opt/data/.ssh/known_hosts hermes@sandbox-dina

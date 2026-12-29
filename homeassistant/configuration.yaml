@@ -103,6 +103,5 @@ intent_script:
   #     text: Test
 
 rest:
-  # - !include vllm.yaml
-  # - !include tensorfold-v0.yaml
   - !include tensorfold-v1.yaml
+  - !include tensorfold-health.yaml
