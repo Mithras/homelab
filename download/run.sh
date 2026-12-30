@@ -16,6 +16,7 @@ podman run -it --rm --env-file .env -v ./download:/download hf-cli /bin/bash
 
 # hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir /download/jesdga/Qwen4-35B-A3B-Basalt
 # hf download jesdga/Muse-Glimmer-1.5-Basalt Muse-Glimmer-1.5-30B-NVFP4.basalt --local-dir /download/jesdga/Muse-Glimmer-1.5-Basalt
+# hf download jesdga/Mistral-5-Nano-Basalt Mistral-5-Nano-Preview-MXFP4.basalt --local-dir /download/jesdga/Mistral-5-Nano-Basalt
 
 # ---
 

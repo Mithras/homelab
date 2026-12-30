@@ -24,8 +24,3 @@ Volume=/home/mithras/Documents/src/homelab/basalt/data:/data
 Volume=/home/mithras/Documents/src/homelab/download/download:/download:ro
 
 PublishPort=8000:8000
-
-HealthCmd=curl -fsS http://127.0.0.1:8080/health
-HealthInterval=30s
-HealthRetries=3
-HealthStartPeriod=600s
