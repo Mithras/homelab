@@ -4,7 +4,7 @@
 #   - mcp: linkedin
 #   - pdf
 
-_config_version: 60
+_config_version: 61
 
 webapp:
   enabled: true
@@ -33,7 +33,10 @@ display:
     telegram:
       streaming: false # `true` causes duplicated/intemediate messages
 kanban:
-  max_in_progress: 2
+  max_in_progress: 4
+  # auto_decompose: false
+  # auto_promote_children: false
+  # review_dispatch: false
 skills:
   create_dir: /opt/data/skills-custom
 plugins:
@@ -45,7 +48,6 @@ agent:
   reasoning_effort: high
   # reasoning_overrides:
   #   "litellm/secondary": "low"
-  # enabled_toolsets: []
   # disabled_toolsets: []
 memory:
   memory_char_limit: 5000
@@ -56,7 +58,7 @@ sessions:
   auto_prune: true
   retention_days: 30
 platform_toolsets:
-  cli:
+  cli: &enabled_toolsets
     - browser
     - clarify
     - code_execution
@@ -64,64 +66,52 @@ platform_toolsets:
     - cronjob
     - delegation
     - file
+    - image_gen
+    - kanban
     - memory
     - session_search
     - skills
+    - stt
     - terminal
     - todo
     - tts
     - vision
     - web
-    - homeassistant
-    - image_gen
-    # - kanban
-  telegram:
+  telegram: *enabled_toolsets
+  cron:
+    - browser
+    - file
+    - terminal
+    - web
+known_builtin_toolsets:
+  cli: &builtin_toolsets
     - browser
     - clarify
     - code_execution
+    - computer_use
+    - connections
     - context_engine
     - cronjob
     - delegation
+    - discord
+    - discord_admin
     - file
+    - image_gen
+    - kanban
     - memory
     - session_search
     - skills
+    - stt
     - terminal
     - todo
     - tts
+    - video
+    - video_gen
     - vision
     - web
-    - homeassistant
-    - image_gen
-    # - kanban
-  cron:
-    - browser
-    - file
-    - terminal
-    - web
-    # - kanban
-  acp:
-    - browser
-    - clarify
-    - code_execution
-    - context_engine
-    - delegation
-    - file
-    - memory
-    - session_search
-    - skills
-    - terminal
-    - todo
-    - vision
-    - web
-    # - kanban
-known_plugin_toolsets:
-  cron:
-    - homeassistant
-  acp:
-    - homeassistant
-  webhook:
-    - homeassistant
+    - x_search
+  telegram: *builtin_toolsets
+  cron: *builtin_toolsets
 security:
   allow_lazy_installs: false
   allow_private_urls: true
@@ -157,19 +147,16 @@ providers:
     api: http://192.168.1.2:8080/v1
     api_key: local
 auxiliary:
-  vision:
-    provider: litellm
-    model: secondary
-    extra_body:
-      reasoning_effort: none
-  compression:
-    provider: litellm
-    model: secondary
-    # extra_body:
-    #   reasoning_effort: none  # vllm adds `chat_template_kwargs.enable_thinking = false`
-  title_generation:
-    provider: litellm
-    model: secondary
+  review: {provider: litellm, model: primary}
+  triage_specifier: {provider: litellm, model: primary}
+  kanban_decomposer: {provider: litellm, model: primary}
+  goal_judge: {provider: litellm, model: primary}
+  approval: {provider: litellm, model: secondary}
+  voice_chat: {provider: litellm, model: secondary}
+  compression: {provider: litellm, model: secondary}
+  title_generation: {provider: litellm, model: secondary}
+  vision: {provider: litellm, model: secondary}
+  # extra_body: {reasoning_effort: none}
 web:
   backend: firecrawl
   keyless_fallback: false
@@ -232,8 +219,3 @@ wake_word:
   sensitivity: 0.5
   confirmation_frames: 4
   start_new_session: false
-
-_left_core_installed:
-  - homeassistant
-_left_core_scoped:
-  - homeassistant

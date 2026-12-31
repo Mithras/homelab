@@ -1,9 +1,9 @@
 model_list:
-  - model_name: muse-glimmer-1-5
+  - model_name: mistral-5-nano
     litellm_params:
       litellm_credential_name: pc
       custom_llm_provider: custom_openai
-      model: muse-glimmer-1-5
+      model: mistral-5-nano
       tags: ["pc"]
       allowed_openai_params: ["reasoning_effort"]
     model_info:
@@ -62,4 +62,4 @@ router_settings:
   routing_strategy: simple-shuffle  # `least-busy` doesn't work
   model_group_alias:
     primary: deepseek-v41-flash-1214
-    secondary: muse-glimmer-1-5
+    secondary: mistral-5-nano
