@@ -24,7 +24,6 @@ for profile_dir in "${PROFILE_DIRS[@]}"; do
     profile="$(basename "$profile_dir")"
     PROFILE_ROOT="$HERMES/$profile"
 
-    # rm -rf "$PROFILE_ROOT/skills"
     mkdir -p "$PROFILE_ROOT"/{cache,kanban,plans,price-watches}
 
     # Gateway SSH

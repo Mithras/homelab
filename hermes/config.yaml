@@ -4,7 +4,7 @@
 #   - mcp: linkedin
 #   - pdf
 
-_config_version: 61
+_config_version: 69
 
 webapp:
   enabled: true
@@ -37,8 +37,6 @@ kanban:
   # auto_decompose: false
   # auto_promote_children: false
   # review_dispatch: false
-skills:
-  create_dir: /opt/data/skills-custom
 plugins:
   enabled:
     - hermes-lcm
@@ -126,6 +124,9 @@ onboarding:
     tool_progress_prompt: true
 compression:
   context_total_ceiling_seconds: 1800
+curator:
+  consolidate: true
+  interval_hours: 24
 
 model:
   provider: "${env:MODEL_PROVIDER}"
@@ -151,6 +152,7 @@ auxiliary:
   triage_specifier: {provider: litellm, model: primary}
   kanban_decomposer: {provider: litellm, model: primary}
   goal_judge: {provider: litellm, model: primary}
+  curator: {provider: litellm, model: primary}
   approval: {provider: litellm, model: secondary}
   voice_chat: {provider: litellm, model: secondary}
   compression: {provider: litellm, model: secondary}
@@ -219,3 +221,6 @@ wake_word:
   sensitivity: 0.5
   confirmation_frames: 4
   start_new_session: false
+known_plugin_toolsets:
+  cli:
+    - a2a

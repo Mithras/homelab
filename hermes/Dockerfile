@@ -3,7 +3,7 @@ FROM docker.io/nousresearch/hermes-agent
 # Install openssh-server, socat
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-    openssh-server socat \
+    openssh-server socat jq \
     libportaudio2 libasound2-plugins alsa-utils pulseaudio-utils
 
 # Install hermes-lcm
@@ -29,8 +29,10 @@ COPY sshd_config /etc/ssh/sshd_config
 # Register s6-overlay services
 COPY s6/sshd /etc/s6-overlay/s6-rc.d/sshd
 COPY s6/socat-cdp /etc/s6-overlay/s6-rc.d/socat-cdp
+COPY s6/skills /etc/s6-overlay/s6-rc.d/skills
 RUN touch /etc/s6-overlay/s6-rc.d/user/contents.d/sshd \
-    /etc/s6-overlay/s6-rc.d/user/contents.d/socat-cdp
+    /etc/s6-overlay/s6-rc.d/user/contents.d/socat-cdp \
+    /etc/s6-overlay/s6-rc.d/user/contents.d/skills
 
 # Allow hermes pubkey authentication
 RUN usermod -p '*' hermes
